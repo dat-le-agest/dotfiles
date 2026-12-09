@@ -167,6 +167,8 @@ Name a terminal with `:ToggleTermSetName <name>`; hide/show all with `:ToggleTer
 | `<C-s>` (insert)  | Signature help                      |
 | `<leader>cf`      | Format (file or selection)          |
 | `<leader>ch`      | Toggle inlay hints                  |
+| `<leader>cc`      | Toggle sticky context (enclosing function/class at top) |
+| `[x`              | Jump up to the start of the enclosing block |
 | `<leader>cd`      | Line diagnostics                    |
 | `<leader>cr`      | Restart LSP (e.g. after `npm install` / adding Tailwind) |
 | `]d` / `[d`       | Next / previous diagnostic          |
