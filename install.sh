@@ -15,6 +15,11 @@ if ((${#missing[@]})); then
   echo "  Install them with your system package manager, then run this script again."
   exit 1
 fi
+# Optional: lets LSP servers notice file changes (new packages, config edits) on Linux
+if [[ "$(uname -s)" == "Linux" ]] && ! command -v inotifywait >/dev/null; then
+  echo "Warning: inotifywait not found; LSP servers will not see file changes until restarted."
+  echo "  Install it with: sudo apt install inotify-tools   (or your distro's equivalent)"
+fi
 
 # 2. mise (no root needed)
 if ! command -v mise >/dev/null; then

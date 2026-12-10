@@ -35,8 +35,11 @@ Windows (built-in): `<C-w>s` split horizontally | `<C-w>v` split vertically |
 
 | Key          | Action                     |
 | ------------ | -------------------------- |
+| `<leader>/` | Find in current file (like Ctrl-F); in visual mode searches the selection |
 | `<leader>ff` | Find files                 |
 | `<leader>fg` | Grep project               |
+| `<leader>fF` | Grep in the folder of the current file |
+| `<leader>fD` | Pick a folder (fzf), then grep in it |
 | `<leader>fw` | Grep word under cursor     |
 | `<leader>fb` | Buffers                    |
 | `<leader>fm` | Marks (bookmarks)          |
@@ -59,6 +62,8 @@ Inside fzf: `Enter` open | `Ctrl-s` horizontal split | `Ctrl-v` vertical split |
 | `:%s/old/new/g`      | Replace in file (live preview while typing)             |
 | `:%s/old/new/gc`     | Replace in file, confirm each match (`y`/`n`/`a`/`q`)   |
 | `grn`                | Rename symbol everywhere (LSP)                          |
+
+grug-far opens in a centered floating window.
 
 Inside grug-far (`<localleader>` is also Space):
 
@@ -114,7 +119,9 @@ Inside the tree:
 | `H`             | Toggle hidden files                          |
 | `/`             | Filter by name                               |
 | `.` / `<BS>`    | Set as root / go to parent directory         |
-| `R`             | Refresh                                      |
+| `F`             | Grep inside this folder (on a file: its folder) |
+| `R`             | Search & replace inside this folder (grug-far) |
+| `<C-r>`         | Refresh                                      |
 | `?`             | Show all keys                                |
 | `q`             | Close                                        |
 
@@ -135,18 +142,24 @@ Rename, delete or create files by **editing the text normally**, then `:w` to ap
 
 | Key            | Action                                         |
 | -------------- | ---------------------------------------------- |
-| `<C-\>`        | Toggle terminal 1 (floating, works inside it)  |
+| `<C-\>`        | Show / hide the last used terminal (works inside it) |
 | `2<C-\>`, `3<C-\>` | Toggle terminal 2, 3, ... (created if missing) |
 | `<leader>tf`   | Floating terminal                              |
 | `<leader>th`   | Horizontal terminal (bottom)                   |
 | `<leader>tv`   | Vertical terminal (right)                      |
 | `<leader>ts`   | Select a terminal from the list                |
 | `<leader>tk`   | Kill the current / last focused terminal       |
-| `<C-\><C-n>`   | Leave terminal mode (to normal mode)           |
+| `Alt-n` (in terminal) | New terminal in the same spot              |
+| `Alt-h` / `Alt-l` (in terminal) | Previous / next terminal (tab left / right) |
+| `Alt-x` (in terminal) | Kill this terminal, show the next one       |
+| `Alt-r` (in terminal) | Rename this terminal (shown in the tab bar) |
+| `Esc`          | Leave terminal mode (to normal mode; `i` to type again) |
 | `exit` / `Ctrl-d` | Quit the shell; the terminal closes itself  |
 
+The tab bar at the top of the terminal lists all terminals as slanted tabs (`1 zsh  2 zsh`);
+the highlighted one is active, click a tab to switch. Named terminals show their name.
 `<C-\>` only hides the terminal; the process keeps running.
-Inside the terminal every key goes to the shell (`Esc`, `Ctrl-l`, `Ctrl-k`, ...).
+`Esc` is not sent to the shell (lazygit still gets it); other keys are (`Ctrl-l`, `Ctrl-k`, ...).
 Name a terminal with `:ToggleTermSetName <name>`; hide/show all with `:ToggleTermToggleAll`.
 
 ## LSP (code)

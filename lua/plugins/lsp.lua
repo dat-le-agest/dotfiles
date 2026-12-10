@@ -45,9 +45,16 @@ return {
     },
     config = function()
       -- Completion capabilities for every server
-      vim.lsp.config("*", {
-        capabilities = require("blink.cmp").get_lsp_capabilities(),
-      })
+      local capabilities = require("blink.cmp").get_lsp_capabilities()
+      -- Let servers watch files (new packages in node_modules, tsconfig/tailwind
+      -- config changes...) without restarting. Neovim turns this off on Linux by
+      -- default; only enable it when the fast inotify backend is available.
+      if vim.fn.has("linux") == 1 and vim.fn.executable("inotifywait") == 1 then
+        capabilities = vim.tbl_deep_extend("force", capabilities, {
+          workspace = { didChangeWatchedFiles = { dynamicRegistration = true } },
+        })
+      end
+      vim.lsp.config("*", { capabilities = capabilities })
 
       -- Per-server settings
       vim.lsp.config("gopls", {

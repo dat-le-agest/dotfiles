@@ -37,3 +37,8 @@ vim.diagnostic.config({
   severity_sort = true,
   float = { border = "rounded" },
 })
+
+-- Floating input box (LSP rename, terminal rename, ...) instead of the command line
+vim.ui.input = function(...)
+  return require("config.input").input(...)
+end
